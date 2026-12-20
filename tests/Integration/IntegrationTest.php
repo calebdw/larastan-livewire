@@ -18,6 +18,8 @@ final class IntegrationTest extends PHPStanTestCase
     {
         yield [__DIR__.'/stubs/AnonymousComponent.php'];
 
+        yield [__DIR__.'/stubs/TestableAssertions.php'];
+
         yield [__DIR__.'/stubs/TestableGenerics.php'];
 
         yield [__DIR__.'/stubs/UnusedComputedMethod.php', [
