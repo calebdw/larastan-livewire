@@ -79,6 +79,18 @@ $component = Livewire::actingAs($user)->test(Index::class)->instance();
 
 Livewire's `assertSeeLivewire()` and `assertDontSeeLivewire()` macros are automatically registered for analysis, even outside the `testing` environment. Larastan or `phpstan-laravel` can discover the original macros without changing your application's environment.
 
+### Testing assertions
+
+Livewire's untyped native assertions on `Testable` (`assertDispatched()`, `assertHasNoErrors()`, `assertNoRedirect()`, …), along with `dispatch()` and `fireEvent()`, preserve the receiver's component type. Existing return annotations, custom methods and macros are left alone:
+
+```php
+Livewire::test(Index::class)
+    ->call('save')
+    ->assertHasNoErrors()
+    ->assertDispatched('saved')
+    ->assertSet('name', 'Ada'); // no longer a call on mixed
+```
+
 ## Contributing
 
 Thank you for considering contributing! You can read the contribution guide [here](CONTRIBUTING.md).
