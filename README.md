@@ -75,6 +75,10 @@ class ShowPost extends Component
 $component = Livewire::actingAs($user)->test(Index::class)->instance();
 ```
 
+### Testing macros
+
+Livewire's `assertSeeLivewire()` and `assertDontSeeLivewire()` macros are automatically registered for analysis, even outside the `testing` environment. Larastan or `phpstan-laravel` can discover the original macros without changing your application's environment.
+
 ## Contributing
 
 Thank you for considering contributing! You can read the contribution guide [here](CONTRIBUTING.md).

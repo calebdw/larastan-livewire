@@ -1,4 +1,6 @@
 parameters:
+  bootstrapFiles:
+    - bootstrap.php
   stubFiles:
     - stubs/Livewire/Features/SupportEvents/HandlesEvents.stub
     - stubs/Livewire/LivewireManager.stub
