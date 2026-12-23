@@ -91,6 +91,15 @@ Livewire::test(Index::class)
     ->assertSet('name', 'Ada'); // no longer a call on mixed
 ```
 
+Response methods forwarded through `Testable`, such as `assertHeader()`, also preserve the component type and their original parameter signatures:
+
+```php
+$component = Livewire::test(Index::class)
+    ->assertHeader('X-Livewire')
+    ->assertSet('name', 'Ada')
+    ->instance();
+```
+
 ## Contributing
 
 Thank you for considering contributing! You can read the contribution guide [here](CONTRIBUTING.md).

@@ -22,6 +22,8 @@ final class IntegrationTest extends PHPStanTestCase
 
         yield [__DIR__.'/stubs/TestableGenerics.php'];
 
+        yield [__DIR__.'/stubs/TestableResponseMethods.php'];
+
         yield [__DIR__.'/stubs/UnusedComputedMethod.php', [
             12 => ['Method CalebDW\LarastanLivewire\Tests\Integration\stubs\UnusedComputedMethod::notAComputedProperty() is unused.'],
         ]];

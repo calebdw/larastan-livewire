@@ -49,19 +49,19 @@ final class CompiledComponentMethodExtension implements MethodsClassReflectionEx
         $stringType = new StringType();
 
         return [
-            'view' => new CompiledComponentMethod($classReflection, 'view', false, [
+            'view' => new SyntheticMethod($classReflection, 'view', false, [
                 $this->variant($viewType, [new CompiledComponentParameter()]),
             ]),
-            'placeholder' => new CompiledComponentMethod($classReflection, 'placeholder', true, [
+            'placeholder' => new SyntheticMethod($classReflection, 'placeholder', true, [
                 $this->variant($viewType),
             ]),
-            'scriptModuleSrc' => new CompiledComponentMethod($classReflection, 'scriptModuleSrc', true, [
+            'scriptModuleSrc' => new SyntheticMethod($classReflection, 'scriptModuleSrc', true, [
                 $this->variant($stringType),
             ]),
-            'styleModuleSrc' => new CompiledComponentMethod($classReflection, 'styleModuleSrc', true, [
+            'styleModuleSrc' => new SyntheticMethod($classReflection, 'styleModuleSrc', true, [
                 $this->variant($stringType),
             ]),
-            'globalStyleModuleSrc' => new CompiledComponentMethod($classReflection, 'globalStyleModuleSrc', true, [
+            'globalStyleModuleSrc' => new SyntheticMethod($classReflection, 'globalStyleModuleSrc', true, [
                 $this->variant($stringType),
             ]),
         ];

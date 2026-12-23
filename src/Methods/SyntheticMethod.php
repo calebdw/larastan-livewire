@@ -11,7 +11,7 @@ use PHPStan\Reflection\ParametersAcceptor;
 use PHPStan\TrinaryLogic;
 use PHPStan\Type\Type;
 
-final class CompiledComponentMethod implements MethodReflection
+final class SyntheticMethod implements MethodReflection
 {
     /** @param list<ParametersAcceptor> $variants */
     public function __construct(
