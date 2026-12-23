@@ -116,7 +116,11 @@ final class TestableResponseMethodExtensionTest extends PHPStanTestCase
             $methods[] = $method;
         }
 
-        $this->assertNotSame($methods[0], $methods[1]);
+        if ($this->classReflection->isGeneric()) {
+            $this->assertNotSame($methods[0], $methods[1]);
+        } else {
+            $this->assertSame($methods[0], $methods[1]);
+        }
     }
 
     #[Test]
